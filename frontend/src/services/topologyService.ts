@@ -9,7 +9,7 @@ export async function fetchVesselGeometry(
 
   const response =
     await axios.get(
-      `${API_BASE}/topology/vessel/${vesselId}/geometry`,
+      `${API_BASE}/topology-v2/vessel/${vesselId}`,
     );
 
   return response.data;

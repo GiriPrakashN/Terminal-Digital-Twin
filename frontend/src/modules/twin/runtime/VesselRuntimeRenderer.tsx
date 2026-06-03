@@ -323,6 +323,47 @@ export default function VesselRuntimeRenderer({
       }
 
       {/* =========================================
+    SLOT GUIDES
+========================================= */}
+
+{
+  visibleGeometry.map(
+    (slot, index) => (
+
+      <mesh
+        key={`slot-${index}`}
+        position={[
+          slot.coordinates.x,
+          5 +
+            (
+              (slot.tier_number - 80)
+              * 1.2
+            ),
+          (
+            slot.row_number - 4
+          ) * 2.5,
+        ]}
+      >
+
+        <boxGeometry
+          args={[
+            5.5,
+            2.4,
+            2.2,
+          ]}
+        />
+
+        <meshStandardMaterial
+          color="#22c55e"
+          wireframe
+        />
+
+      </mesh>
+
+    ),
+  )
+}
+      {/* =========================================
           BRIDGE
       ========================================= */}
 

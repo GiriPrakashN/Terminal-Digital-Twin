@@ -28,12 +28,47 @@ export default function VesselRuntimeLoader() {
 
         const response =
           await fetchVesselGeometry(
-            "de3b2f65-9435-45e3-adf3-b7c4f9edf9b5",
-          );
+  "a5c5b9fb-da9e-4b55-9ca3-f1d42abb547a",
+);
 
-        setGeometry(
-          response.geometry,
-        );
+        const geometry =
+  response.slots.map(
+    (slot: any) => ({
+      bay_number:
+        slot.bay_number,
+
+      row_number:
+        slot.row_number,
+
+      tier_number:
+        slot.tier_number,
+
+      coordinates: {
+        x:
+          slot.coordinates.x,
+
+        y:
+          slot.coordinates.y,
+
+        z:
+          slot.coordinates.z,
+      },
+    }),
+  );
+
+console.log(
+  "Topology Response",
+  response,
+);
+
+console.log(
+  "Geometry Count",
+  geometry.length,
+);  
+
+setGeometry(
+  geometry,
+);
 
       } catch (error) {
 

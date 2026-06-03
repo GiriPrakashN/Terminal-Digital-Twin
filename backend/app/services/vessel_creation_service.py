@@ -7,9 +7,7 @@ from app.core.logging_config import logger
 from app.models.vessel import Vessel
 from app.models.vessel_bay import VesselBay
 from app.parsers.nsd_parser import NSDParser
-from app.services.vessel_geometry_service import (
-    VesselGeometryService,
-)
+
 
 
 class VesselCreationService:
